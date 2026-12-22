@@ -7,10 +7,10 @@ const instructionsHtml = await renderMarkdown(claudeInstructions);
 ---
 
 <PageLayout title="Claude skills" tabTitle="Nixon's Claude skills" path="/skills" showHr={false} description="The instructions and skills I give Claude, free to copy.">
-    <p>These are the instructions and skills I give <a href="https://claude.ai" target="_blank" rel="noopener noreferrer">Claude</a>. Copy anything you like.</p>
+    <p>These are the instructions and skills I give AI agents. The easiest way to copy any of this is to copy the URL and ask your agent to adopt them for you.</p>
 
     <h2 class="h2" id="instructions">My instructions</h2>
-    <p>These go in Claude’s custom instructions. The part I find most useful is how they structure longer messages: every one opens with a tagged, bolded bottom line.</p>
+    <p>These go in Claude’s custom instructions. I find these to be incredibly useful, especially the chat formatting instructions.</p>
     <div class="copy-card">
         <div class="copy-card-head">
             <span class="copy-card-label">Custom instructions</span>
@@ -24,7 +24,7 @@ const instructionsHtml = await renderMarkdown(claudeInstructions);
     </div>
 
     <h2 class="h2" id="skills">My skills</h2>
-    <p>Each skill is a Markdown file that tells Claude how to do one recurring job. They are written around my own setup, with private details swapped for placeholders, so ask Claude to adapt one before you use it. I also use many of the skills on <a href="https://dewierwan.com/skills/" target="_blank" rel="noopener noreferrer">Dewi Erwan’s page</a>.</p>
+    <p>They are written around my own setup, with private details swapped for placeholders, so ask Claude to adapt one before you use it. I also use many of the skills on <a href="https://dewierwan.com/skills/" target="_blank" rel="noopener noreferrer">Dewi Erwan’s page</a>.</p>
 
     {skillGroups.map((group) => (
         <section class="skill-group">
