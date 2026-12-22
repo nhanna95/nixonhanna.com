@@ -823,16 +823,31 @@ hr {
     color: var(--bg);
 }
 
+/* The button floats in the box's top-right corner, so only the lines beside it wrap short. */
 .copy-panel {
-    position: relative;
     margin: 1rem 0 1.5rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--surface);
+}
+
+.copy-panel::after {
+    content: "";
+    display: block;
+    clear: both;
 }
 
 .copy-panel .copy-block {
-    position: absolute;
-    top: .6rem;
-    right: .6rem;
-    background: var(--surface);
+    float: right;
+    margin: -.4rem -.5rem .25rem .75rem;
+}
+
+.copy-panel .copy-pre {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
 }
 
 .copy-panel .copy-block:hover {
@@ -851,10 +866,6 @@ hr {
     line-height: 1.55;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-}
-
-.copy-pre {
-    padding-right: 3.25rem;
 }
 
 /* Icon-only copy button: two squares, a tick once copied */
