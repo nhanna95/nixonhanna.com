@@ -823,38 +823,42 @@ hr {
     color: var(--bg);
 }
 
-/* The button floats in the box's top-right corner, so only the lines beside it wrap short. */
-.copy-panel {
+/* A card of copyable text: a slim header (label left, copy icon right) over the text itself. */
+.copy-card {
     margin: 1rem 0 1.5rem;
-    padding: 1rem 1.1rem;
     border: 1px solid var(--rule);
     border-radius: 8px;
     background: var(--surface);
+    overflow: hidden;
 }
 
-.copy-panel::after {
-    content: "";
-    display: block;
-    clear: both;
+.copy-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .4rem .5rem .4rem 1.1rem;
+    border-bottom: 1px solid var(--rule);
 }
 
-.copy-panel .copy-block {
-    float: right;
-    margin: -.4rem -.5rem .25rem .75rem;
+.copy-card-label {
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--muted);
 }
 
-.copy-panel .copy-pre {
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: none;
+.copy-card-body {
+    padding: .35rem 1.1rem .5rem;
 }
 
-.copy-panel .copy-block:hover {
-    background: var(--link);
+.copy-card-body ul {
+    padding-left: 1.2rem;
 }
 
-.copy-pre,
+.copy-card-body li {
+    margin: .5rem 0;
+}
+
 .skill-body pre {
     margin: 0;
     padding: 1rem 1.1rem;
@@ -875,7 +879,7 @@ hr {
     width: 2.1rem;
     height: 2.1rem;
     padding: 0;
-    border-color: var(--rule);
+    border-color: transparent;
     color: var(--muted);
 }
 

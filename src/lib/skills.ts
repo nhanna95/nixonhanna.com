@@ -31,8 +31,12 @@ function htmlAsText() {
 
 let processor: ReturnType<typeof createMarkdownProcessor> | undefined;
 
-export async function renderSkill(slug: string): Promise<string> {
+export async function renderMarkdown(markdown: string): Promise<string> {
     processor ??= createMarkdownProcessor({ syntaxHighlight: false, remarkPlugins: [htmlAsText] });
-    const { code } = await (await processor).render(skillBody(slug));
+    const { code } = await (await processor).render(markdown);
     return code;
+}
+
+export function renderSkill(slug: string): Promise<string> {
+    return renderMarkdown(skillBody(slug));
 }
