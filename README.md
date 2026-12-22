@@ -8,6 +8,8 @@ An [Astro](https://astro.build) static site served at **nixon.fyi** from [Cloudf
 - `src/pages/posts/[slug]/` — blog post pages (`/posts/<slug>/`)
 - `src/content/posts/` — blog posts in Markdown; **the filename is the URL slug**
 - `src/layouts/` — `BaseLayout` (site chrome) and `PageLayout` (simple pages)
+- `src/skills/` — the Claude skills shown at `/skills` (one redacted `SKILL.md` per file); the list,
+  grouping and blurbs are in `src/data/skills.ts`
 - `src/data/` — `archive.ts` (archive entries) and `tag_descriptions.yml` (tag tooltips)
 - `public/` — static assets served as-is (styles.css, site.js, fonts, images, PDFs, and the
   standalone photo projects `/the-river-feels-colder-this-time/` and `/the-good-life-room/`)

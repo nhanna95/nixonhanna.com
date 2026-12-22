@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { allSkills } from '../../../data/skills';
+import { renderSkill, skillRaw } from '../../../lib/skills';
+
+export function getStaticPaths() {
+    return allSkills.map((skill) => ({ params: { slug: skill.slug }, props: { skill } }));
+}
+
+const { skill } = Astro.props;
+const raw = skillRaw(skill.slug);
+const html = await renderSkill(skill.slug);
+---
+
+<BaseLayout title={skill.slug} tabTitle={`${skill.slug} | Nixon's Claude skills`} path={`/skills/${skill.slug}/`} description={skill.blurb} mainAriaLabelledby="skill-heading" backLink={{ href: '/skills', label: 'skills' }}>
+    <article class="skill" aria-labelledby="skill-heading">
+        <h1 class="h1 skill-name" id="skill-heading">{skill.slug}</h1>
+        <p class="skill-blurb">{skill.blurb}</p>
+        <p class="skill-actions">
+            <button type="button" class="copy-block" data-copy-from="skill-raw">Copy Markdown</button>
+            <a href={`/skills/raw/${skill.slug}.md`} data-turbo="false">Raw Markdown</a>
+        </p>
+        <p class="skill-note">This is the skill as I use it, so it is built around my own setup. Private details (IDs, links, other people’s names) are swapped for placeholders like <code>&lt;id&gt;</code>. Give it to Claude and ask it to adapt it to yours.</p>
+        {skill.note && <p class="skill-note">{skill.note}</p>}
+        <textarea id="skill-raw" class="copy-source" readonly hidden>{raw}</textarea>
+        <hr class="rule" />
+        <div class="skill-body" set:html={html} />
+    </article>
+</BaseLayout>

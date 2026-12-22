@@ -805,6 +805,178 @@ hr {
     opacity: 1;
 }
 
+/* ====== Skills (/skills and /skills/<slug>/) ====== */
+.copy-block {
+    padding: .3rem .8rem;
+    border: 1px solid var(--link);
+    border-radius: 6px;
+    background: none;
+    font: inherit;
+    font-size: .9rem;
+    color: var(--link);
+    cursor: pointer;
+    transition: background-color .2s, color .2s;
+}
+
+.copy-block:hover {
+    background: var(--link);
+    color: var(--bg);
+}
+
+.copy-panel {
+    position: relative;
+    margin: 1rem 0 1.5rem;
+}
+
+.copy-panel .copy-block {
+    position: absolute;
+    top: .6rem;
+    right: .6rem;
+    background: var(--surface);
+}
+
+.copy-panel .copy-block:hover {
+    background: var(--link);
+}
+
+.copy-pre,
+.skill-body pre {
+    margin: 0;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--surface);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .82rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.copy-pre {
+    padding-top: 3rem;
+}
+
+.skill-group-title {
+    margin: 1.75rem 0 .5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.skill-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--rule);
+}
+
+.skill-list li {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: .15rem 1.25rem;
+    padding: .65rem 0;
+    border-top: 1px solid var(--rule);
+}
+
+.skill-link,
+.skill-name {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    overflow-wrap: anywhere;
+}
+
+.skill-link {
+    font-size: .92rem;
+}
+
+.skill-name {
+    font-size: clamp(1.4rem, 1.2rem + 1vw, 1.9rem);
+}
+
+.skill-blurb {
+    margin-top: 0;
+}
+
+.skill-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1.25rem;
+}
+
+.skill-note {
+    color: var(--muted);
+    font-size: .92rem;
+}
+
+.skill-body {
+    overflow-wrap: anywhere;
+}
+
+.skill-body h1 {
+    font-family: Fraunces, Georgia, serif;
+    font-size: 1.6rem;
+    line-height: 1.25;
+    margin: 1.5rem 0 .75rem;
+}
+
+.skill-body h2 {
+    font-family: Fraunces, Georgia, serif;
+    font-size: 1.3rem;
+    margin: 2rem 0 .5rem;
+}
+
+.skill-body h3,
+.skill-body h4 {
+    font-size: 1.05rem;
+    margin: 1.5rem 0 .4rem;
+}
+
+.skill-body pre {
+    margin: 1rem 0;
+}
+
+.skill-body code,
+.skill-note code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .88em;
+}
+
+.skill-body :not(pre) > code,
+.skill-note code {
+    padding: .08em .3em;
+    border-radius: 4px;
+    background: var(--surface);
+}
+
+.skill-body table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: .9rem;
+}
+
+.skill-body th,
+.skill-body td {
+    padding: .4rem .6rem;
+    border: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: top;
+    min-width: 8rem;
+}
+
+.skill-body li {
+    margin: .25rem 0;
+}
+
+@media (max-width: 640px) {
+    .skill-list li {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* ====== Links ====== */
 a {
     color: var(--link);

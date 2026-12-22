@@ -8,6 +8,7 @@ const staticPages = [
     { path: '/blog', source: 'src/pages/blog.astro', changefreq: 'weekly', priority: '0.9' },
     { path: '/contact', source: 'src/pages/contact.astro', changefreq: 'monthly', priority: '0.7' },
     { path: '/archive', source: 'src/data/archive.ts', changefreq: 'monthly', priority: '0.7' },
+    { path: '/skills', source: 'src/data/skills.ts', changefreq: 'monthly', priority: '0.7' },
     { path: '/the-river-feels-colder-this-time/', source: 'public/the-river-feels-colder-this-time/index.html', changefreq: 'yearly', priority: '0.6' },
     { path: '/the-good-life-room/', source: 'public/the-good-life-room/index.html', changefreq: 'yearly', priority: '0.6' },
 ];

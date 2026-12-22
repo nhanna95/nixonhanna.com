@@ -1,0 +1,32 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { skillGroups, claudeInstructions } from '../data/skills';
+---
+
+<PageLayout title="Claude skills" tabTitle="Nixon's Claude skills" path="/skills" description="The instructions and skills I give Claude, free to copy.">
+    <p>These are the instructions and skills I give <a href="https://claude.ai" target="_blank" rel="noopener noreferrer">Claude</a>. Copy anything you like.</p>
+
+    <h2 class="h2" id="instructions">My instructions</h2>
+    <p>These go in Claude’s custom instructions. The part I find most useful is how they structure longer messages: every one opens with a tagged, bolded bottom line.</p>
+    <div class="copy-panel">
+        <button type="button" class="copy-block" data-copy-from="claude-instructions">Copy</button>
+        <pre id="claude-instructions" class="copy-pre">{claudeInstructions}</pre>
+    </div>
+
+    <h2 class="h2" id="skills">My skills</h2>
+    <p>Each skill is a Markdown file that tells Claude how to do one recurring job. They are written around my own setup, with private details swapped for placeholders, so ask Claude to adapt one before you use it. I also use many of the skills on <a href="https://dewierwan.com/skills/" target="_blank" rel="noopener noreferrer">Dewi Erwan’s page</a>.</p>
+
+    {skillGroups.map((group) => (
+        <section class="skill-group">
+            <h3 class="skill-group-title">{group.title}</h3>
+            <ul class="skill-list">
+                {group.skills.map((skill) => (
+                    <li>
+                        <a class="skill-link" href={`/skills/${skill.slug}/`}>{skill.slug}</a>
+                        <span class="skill-list-blurb">{skill.blurb}</span>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    ))}
+</PageLayout>

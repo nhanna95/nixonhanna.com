@@ -101,6 +101,40 @@
             return;
         }
 
+        // Copy a whole block (the /skills pages): the button names the element holding the text.
+        var copyBlock = t.closest && t.closest('.copy-block');
+        if (copyBlock) {
+            var source = document.getElementById(copyBlock.getAttribute('data-copy-from'));
+            if (!source) return;
+            var text = 'value' in source ? source.value : source.textContent;
+            var label = copyBlock.getAttribute('data-label') || copyBlock.textContent;
+            copyBlock.setAttribute('data-label', label);
+            var flash = function (msg) {
+                copyBlock.textContent = msg;
+                setTimeout(function () { copyBlock.textContent = label; }, 1500);
+            };
+            // Older route for when the Clipboard API is missing or refused (e.g. an embedded browser).
+            var legacyCopy = function () {
+                var box = document.createElement('textarea');
+                box.value = text;
+                box.setAttribute('readonly', '');
+                box.style.position = 'fixed';
+                box.style.opacity = '0';
+                document.body.appendChild(box);
+                box.select();
+                var ok = false;
+                try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+                document.body.removeChild(box);
+                flash(ok ? 'Copied!' : 'Copy failed');
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(function () { flash('Copied!'); }, legacyCopy);
+            } else {
+                legacyCopy();
+            }
+            return;
+        }
+
         // Click-to-copy text (email addresses on the contact page).
         var copy = t.closest && t.closest('.copy-text');
         if (copy) {
