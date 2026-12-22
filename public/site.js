@@ -110,6 +110,13 @@
             var label = copyBlock.getAttribute('data-label') || copyBlock.textContent;
             copyBlock.setAttribute('data-label', label);
             var flash = function (msg) {
+                // Icon buttons swap to a tick (CSS, .is-copied); text buttons show the message.
+                if (copyBlock.classList.contains('copy-icon')) {
+                    if (msg !== 'Copied!') return;
+                    copyBlock.classList.add('is-copied');
+                    setTimeout(function () { copyBlock.classList.remove('is-copied'); }, 1500);
+                    return;
+                }
                 copyBlock.textContent = msg;
                 setTimeout(function () { copyBlock.textContent = label; }, 1500);
             };

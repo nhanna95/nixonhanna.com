@@ -25,5 +25,7 @@ const html = await renderSkill(skill.slug);
         <textarea id="skill-raw" class="copy-source" readonly hidden>{raw}</textarea>
         <hr class="rule" />
         <div class="skill-body" set:html={html} />
+        <hr class="rule" />
+        <p class="skill-footer"><a href="/skills/LICENSE.txt" data-turbo="false">CC0</a></p>
     </article>
 </BaseLayout>

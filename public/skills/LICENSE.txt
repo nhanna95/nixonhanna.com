@@ -1,0 +1,8 @@
+CC0 1.0 Universal
+
+The Claude instructions and skills published at https://nixon.fyi/skills are dedicated to the
+public domain under CC0 1.0 Universal. To the extent possible under law, Nixon Hanna has waived
+all copyright and related rights to them. You can copy, modify and use them, including
+commercially, without asking permission or giving credit.
+
+Full legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode

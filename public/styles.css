@@ -854,7 +854,36 @@ hr {
 }
 
 .copy-pre {
-    padding-top: 3rem;
+    padding-right: 3.25rem;
+}
+
+/* Icon-only copy button: two squares, a tick once copied */
+.copy-icon {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    padding: 0;
+    border-color: var(--rule);
+    color: var(--muted);
+}
+
+.copy-icon svg {
+    grid-area: 1 / 1;
+}
+
+.copy-icon .copy-icon-done,
+.copy-icon.is-copied .copy-icon-idle {
+    visibility: hidden;
+}
+
+.copy-icon.is-copied .copy-icon-done {
+    visibility: visible;
+}
+
+.skill-footer {
+    color: var(--muted);
+    font-size: .92rem;
 }
 
 .skill-group-title {
