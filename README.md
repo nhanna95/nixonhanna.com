@@ -8,6 +8,8 @@ An [Astro](https://astro.build) static site served at **nixon.fyi** from [Cloudf
 - `src/pages/posts/[slug]/` — blog post pages (`/posts/<slug>/`)
 - `src/content/posts/` — blog posts in Markdown; **the filename is the URL slug**
 - `src/layouts/` — `BaseLayout` (site chrome) and `PageLayout` (simple pages)
+- `src/data/home.json` — the home page's words. In `astro dev`, the "Edit text" button on the home page
+  edits them in place and saves to this file (`src/dev/home-edit.js`; never part of the built site).
 - `src/skills/` — the Claude skills shown at `/skills` (one redacted `SKILL.md` per file); the list,
   grouping and blurbs are in `src/data/skills.ts`
 - `src/data/` — `archive.ts` (archive entries) and `tag_descriptions.yml` (tag tooltips)

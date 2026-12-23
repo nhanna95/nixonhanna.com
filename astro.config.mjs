@@ -98,11 +98,52 @@ const publicDirIndex = {
     },
 };
 
+// Dev-only: the home page's "Edit text" button (src/dev/home-edit.js) posts the edited words
+// here, and they are written to src/data/home.json. Local requests only; known keys only.
+const homeTextFile = fileURLToPath(new URL('./src/data/home.json', import.meta.url));
+const isLocalHost = (/** @type {string | undefined} */ host) => /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host ?? '');
+/** @type {import('vite').Plugin} */
+const homeTextEditor = {
+    name: 'home-text-editor',
+    configureServer(server) {
+        server.middlewares.use('/__edit/home', (req, res, next) => {
+            if (req.method !== 'POST') return next();
+            const origin = req.headers.origin;
+            const sameOrigin = !origin || origin === `http://${req.headers.host}`;
+            if (!isLocalHost(req.headers.host) || !sameOrigin || !/^application\/json/.test(req.headers['content-type'] ?? '')) {
+                res.statusCode = 403;
+                res.end('Forbidden');
+                return;
+            }
+            let body = '';
+            req.on('data', (chunk) => {
+                body += chunk;
+                if (body.length > 500_000) req.destroy();
+            });
+            req.on('end', () => {
+                try {
+                    const incoming = JSON.parse(body);
+                    const current = JSON.parse(fs.readFileSync(homeTextFile, 'utf8'));
+                    for (const key of Object.keys(current)) {
+                        if (typeof incoming[key] === 'string') current[key] = incoming[key];
+                    }
+                    fs.writeFileSync(homeTextFile, JSON.stringify(current, null, 4) + '\n');
+                    res.setHeader('Content-Type', 'application/json');
+                    res.end('{"ok":true}');
+                } catch (err) {
+                    res.statusCode = 400;
+                    res.end(String(err));
+                }
+            });
+        });
+    },
+};
+
 // https://astro.build/config
 export default defineConfig({
     site: 'https://nixon.fyi',
     vite: {
-        plugins: [shortLinks, devApiWorker, publicDirIndex],
+        plugins: [shortLinks, devApiWorker, publicDirIndex, homeTextEditor],
     },
     // 'preserve' writes blog.astro -> blog.html and posts/[slug]/index.astro -> posts/<slug>/index.html.
     // The Worker serves them at clean URLs (/blog, /posts/<slug>/) and 301s the .html forms there.

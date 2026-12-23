@@ -4,7 +4,7 @@ import { SITE_URL, isoDate, getSortedPosts, lastChanged, postUrl } from '../lib/
 // Every indexable page: the Astro pages, the standalone photo projects in public/, and the posts.
 // `source` is the file whose last change dates the page (see lastChanged).
 const staticPages = [
-    { path: '/', source: 'src/pages/index.astro', changefreq: 'weekly', priority: '1.0' },
+    { path: '/', source: 'src/pages/index.astro src/data/home.json', changefreq: 'weekly', priority: '1.0' },
     { path: '/blog', source: 'src/pages/blog.astro', changefreq: 'weekly', priority: '0.9' },
     { path: '/contact', source: 'src/pages/contact.astro', changefreq: 'monthly', priority: '0.7' },
     { path: '/archive', source: 'src/data/archive.ts', changefreq: 'monthly', priority: '0.7' },

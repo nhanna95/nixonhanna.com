@@ -1,0 +1,12 @@
+---
+// A run of home-page paragraphs from src/data/home.json. In `astro dev` they get a wrapper
+// so the in-page editor (src/dev/home-edit.js) can find them; the built site has none.
+import home from '../data/home.json';
+
+interface Props {
+    name: keyof typeof home;
+}
+const { name } = Astro.props;
+const html = home[name];
+---
+{import.meta.env.DEV ? <div data-edit-blocks={name} set:html={html} /> : <Fragment set:html={html} />}
