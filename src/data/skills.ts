@@ -29,7 +29,6 @@ export const skillGroups: SkillGroup[] = [
         title: 'Write',
         skills: [
             { slug: 'write-in-my-voice', blurb: 'Draft emails and Slack messages that sound like me, then audit the draft for voice, AI tells and accuracy.', note: 'The skill reads four reference files (my style guide, real sent emails, contrast pairs and a list of AI tells). They are personal, so they are not included here: have Claude build yours from your own sent mail.' },
-            { slug: 'pangram-hill-climb', blurb: 'Improve a writing skill or a single draft against Pangram’s AI detector: score, diagnose, revise, rescore.' },
         ],
     },
     {
